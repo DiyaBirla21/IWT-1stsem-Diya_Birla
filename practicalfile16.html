@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 16 - Pseudo-classes and Pseudo-elements</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #263238;
+    background: #e0f7fa;
+}
+
+.page {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    border: 1px solid #00838f;
+}
+
+/* Header */
+header {
+    background: #00838f;
+    color: white;
+    text-align: center;
+    padding: 13px;
+}
+
+header h1 {
+    font-size: 22px;
+    margin: 3px 0 5px;
+}
+
+header p {
+    margin: 3px;
+    font-size: 12px;
+}
+
+/* Navigation */
+nav {
+    background: #006064;
+    padding: 9px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+/* Original hover pseudo-class */
+nav a:hover {
+    color: yellow;
+    text-decoration: underline;
+}
+
+/* Main content layout */
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px;
+}
+
+.box {
+    background: #ffffff;
+    border: 1px solid #00838f;
+    border-left: 5px solid #00838f;
+    border-radius: 4px;
+    padding: 9px 11px;
+}
+
+.box h2 {
+    color: #00838f;
+    font-size: 15px;
+    margin: 0 0 7px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #b2ebf2;
+}
+
+/* Original pseudo-element */
+h2::before {
+    content: "\2605 ";
+    color: #00838f;
+}
+
+/* Text formatting */
+p {
+    margin: 5px 0;
+    text-align: justify;
+}
+
+/* Original structural pseudo-classes */
+ul {
+    margin: 5px 0;
+    padding-left: 23px;
+}
+
+li {
+    padding: 4px 6px;
+    margin: 2px 0;
+    border-radius: 3px;
+}
+
+li:first-child {
+    font-weight: bold;
+    color: #006064;
+}
+
+li:last-child {
+    color: #c62828;
+    font-weight: bold;
+}
+
+li:nth-child(even) {
+    background: #b2ebf2;
+}
+
+/* Original pseudo-element */
+li::marker {
+    color: #00838f;
+    font-weight: bold;
+}
+
+/* Notice and quote */
+.notice {
+    padding: 7px;
+    background: #e0f7fa;
+    border-radius: 4px;
+}
+
+.notice::before {
+    content: "NEW ";
+    background: #c62828;
+    color: white;
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.quote {
+    background: #f1fafa;
+    padding: 7px;
+    border-left: 3px solid #00838f;
+    font-style: italic;
+}
+
+.quote::before {
+    content: "\201C";
+    font-size: 24px;
+    color: #00838f;
+}
+
+.quote::after {
+    content: "\201D";
+    font-size: 24px;
+    color: #00838f;
+}
+
+.more {
+    display: inline-block;
+    margin-top: 5px;
+    color: #006064;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.more:hover {
+    color: #c62828;
+    text-decoration: underline;
+}
+
+.more::after {
+    content: " \2192";
+}
+
+/* Required field decoration */
+.req::after {
+    content: " *";
+    color: red;
+    font-weight: bold;
+}
+
+/* Original form pseudo-classes */
+input {
+    padding: 6px;
+    border: 1px solid #78909c;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+input:focus {
+    outline: 3px solid orange;
+    background: #fffde7;
+}
+
+input:invalid {
+    border: 2px solid red;
+    background: #ffebee;
+}
+
+input:checked + label {
+    color: green;
+    font-weight: bold;
+}
+
+/* Original first-letter pseudo-element */
+.box p::first-letter {
+    font-size: 1.4em;
+}
+
+/* Explanation section */
+.explanation {
+    margin: 0 12px 10px;
+    padding: 9px 12px;
+    background: #e0f7fa;
+    border: 1px solid #80deea;
+    border-radius: 4px;
+}
+
+.explanation h2 {
+    color: #006064;
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.explanation h3 {
+    font-size: 12px;
+    color: #006064;
+    margin: 6px 0 2px;
+}
+
+.explanation p {
+    margin: 2px 0 5px;
+}
+
+/* Selector reference table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+th {
+    background: #00838f;
+    color: white;
+    padding: 6px;
+}
+
+td {
+    border: 1px solid #80aeb1;
+    padding: 5px;
+    text-align: center;
+}
+
+footer {
+    background: #006064;
+    color: white;
+    text-align: center;
+    padding: 9px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* A4 print settings */
+@page {
+    size: A4 portrait;
+    margin: 8mm;
+}
+
+@media print {
+    html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .page {
+        width: 100%;
+        max-width: none;
+        border: 1px solid #00838f;
+    }
+
+    header {
+        padding: 9px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    nav {
+        padding: 6px;
+    }
+
+    .content {
+        padding: 8px;
+        gap: 7px;
+    }
+
+    .box {
+        padding: 7px 9px;
+    }
+
+    .box h2 {
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .explanation {
+        margin: 0 8px 7px;
+        padding: 7px 9px;
+    }
+
+    .explanation h2 {
+        font-size: 13px;
+    }
+
+    footer {
+        padding: 7px;
+    }
+
+    a {
+        color: #006064;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header>
+    <h1>Pseudo-classes and Pseudo-elements</h1>
+    <p><b>EXPERIMENT 16</b></p>
+    <p>Diya Birla | 2610990851</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#list">Subjects</a>
+    <a href="#form">Form</a>
+</nav>
+
+<div class="content">
+
+    <!-- Subjects Section -->
+    <section class="box" id="list">
+        <h2>Subjects</h2>
+
+        <p>
+            The following subjects are included in the web development
+            learning programme. Different list items demonstrate
+            structural pseudo-classes.
+        </p>
+
+        <ul>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Bootstrap</li>
+            <li>Testing</li>
+            <li>Deployment</li>
+        </ul>
+
+        <p>
+            <b>CSS Demonstration:</b> The first item is bold, the last
+            item is red, and alternate items have a coloured background.
+        </p>
+    </section>
+
+    <!-- Notice Section -->
+    <section class="box">
+        <h2>Latest Notice</h2>
+
+        <p class="notice">Lab file submission is open.</p>
+
+        <p>
+            The NEW label above is inserted using the
+            <b>::before</b> pseudo-element without adding extra
+            HTML text.
+        </p>
+
+        <p class="quote">
+            Practice makes a developer better.
+        </p>
+
+        <p>
+            The quotation marks are automatically added using
+            <b>::before</b> and <b>::after</b>.
+        </p>
+
+        <a class="more" href="https://developer.mozilla.org">
+            Read more
+        </a>
+    </section>
+
+    <!-- Form Section -->
+    <section class="box" id="form">
+        <h2>Form States</h2>
+
+        <p>
+            This form demonstrates pseudo-classes used to style
+            input fields according to their state.
+        </p>
+
+        <form>
+            <p>
+                <label class="req" for="e">Email</label><br>
+                <input type="email" id="e" required
+                       value="diya@example">
+            </p>
+
+            <p>
+                <input type="checkbox" id="c" checked>
+                <label for="c">Subscribe</label>
+            </p>
+        </form>
+
+        <p>
+            <b>Try it:</b> Click the email field to see the focus
+            outline and select or deselect the checkbox.
+        </p>
+    </section>
+
+    <!-- Pseudo-class Section -->
+    <section class="box">
+        <h2>Pseudo-Classes Used</h2>
+
+        <p>
+            A pseudo-class styles an element when it is in a
+            particular state or position.
+        </p>
+
+        <table>
+            <tr>
+                <th>Selector</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>:hover</td>
+                <td>Mouse pointer over a link</td>
+            </tr>
+            <tr>
+                <td>:first-child</td>
+                <td>Selects the first list item</td>
+            </tr>
+            <tr>
+                <td>:last-child</td>
+                <td>Selects the last list item</td>
+            </tr>
+            <tr>
+                <td>:nth-child(even)</td>
+                <td>Selects even list items</td>
+            </tr>
+            <tr>
+                <td>:focus</td>
+                <td>Styles the active input</td>
+            </tr>
+            <tr>
+                <td>:invalid</td>
+                <td>Styles invalid input</td>
+            </tr>
+            <tr>
+                <td>:checked</td>
+                <td>Styles a selected checkbox</td>
+            </tr>
+        </table>
+    </section>
+
+</div>
+
+<!-- Explanation Section -->
+<section class="explanation">
+    <h2>Understanding Pseudo-Elements</h2>
+
+    <p>
+        A pseudo-element is used to style a specific part of an
+        HTML element or insert decorative content through CSS.
+        It is generally written using two colons (::).
+    </p>
+
+    <table>
+        <tr>
+            <th>Pseudo-Element</th>
+            <th>Function</th>
+        </tr>
+        <tr>
+            <td>::before</td>
+            <td>Inserts content before an element</td>
+        </tr>
+        <tr>
+            <td>::after</td>
+            <td>Inserts content after an element</td>
+        </tr>
+        <tr>
+            <td>::first-letter</td>
+            <td>Styles the first letter of text</td>
+        </tr>
+        <tr>
+            <td>::marker</td>
+            <td>Styles list-item markers</td>
+        </tr>
+    </table>
+
+    <h3>Advantages</h3>
+    <p>
+        Pseudo-classes and pseudo-elements improve webpage design,
+        create interactive effects, highlight form states, and add
+        decorative content without unnecessary HTML elements.
+    </p>
+
+    <h3>Conclusion</h3>
+    <p>
+        Thus, CSS pseudo-classes and pseudo-elements were successfully
+        implemented to style navigation links, lists, notices,
+        quotations and form elements.
+    </p>
+</section>
+
+<footer>
+    Decorations are added by CSS only
+</footer>
+
+</div>
+
+</body>
+</html>
