@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Styling Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Internal CSS */
+    h2 { color: #6a1b9a; font-family: Georgia, serif; }
+    .box { background: white; border-left: 6px solid #6a1b9a; margin: 12px 20px; padding: 6px 18px; }
+    .c1 { background: purple; }
+    .c2 { background: #00897b; }
+    .c3 { background: rgb(230, 81, 0); }
+    .c4 { background: hsl(210, 80%, 45%); }
+    .bar { background: #ab47bc; color: white; margin: 4px 0; padding: 4px 8px; }
+    #w1 { width: 200px; }
+    #w2 { width: 50%; }
+    #w3 { width: 25em; }
+    #w4 { width: 60vw; }
+    .serif { font: bold 20px Georgia, serif; }
+    .mono { font-family: "Courier New", monospace; font-style: italic; }
+    .upper { text-transform: uppercase; letter-spacing: 3px; }
+    .shadow { text-shadow: 2px 2px 4px #999; text-decoration: underline; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <!-- Inline CSS -->
+  <h1 style="color: white; background: #6a1b9a; padding: 18px; margin: 0; text-align: center;">CSS Styling Demo</h1>
+  <section class="box">
+    <h2>1. Three Ways to Add CSS</h2>
+    <table>
+      <tr><th>Type</th><th>Where written</th><th>Used for</th></tr>
+      <tr><td>Inline</td><td>style attribute</td><td>Main heading</td></tr>
+      <tr><td>Internal</td><td>style tag in head</td><td>Boxes and fonts</td></tr>
+      <tr><td>External</td><td>style.css file</td><td>Table and footer</td></tr>
+    </table>
+  </section>
+  <section class="box">
+    <h2>2. Selectors and Colours</h2>
+    <span class="swatch c1">Name: purple</span>
+    <span class="swatch c2">Hex: #00897b</span>
+    <span class="swatch c3">rgb(230, 81, 0)</span>
+    <span class="swatch c4">hsl(210, 80%, 45%)</span>
+  </section>
+  <section class="box">
+    <h2>3. Units</h2>
+    <div class="bar" id="w1">200px (absolute)</div>
+    <div class="bar" id="w2">50% (of parent)</div>
+    <div class="bar" id="w3">25em (of font size)</div>
+    <div class="bar" id="w4">60vw (of viewport)</div>
+  </section>
+  <section class="box">
+    <h2>4. Typography and Text Styling</h2>
+    <p class="serif">Georgia, 20px, bold</p>
+    <p class="mono">Courier New, italic</p>
+    <p class="upper">uppercase with letter spacing</p>
+    <p class="shadow">Text shadow and underline</p>
+  </section>
+  <footer>&copy; 2026 Diya Birla | 2610990851</footer>
+</body>
+</html>
