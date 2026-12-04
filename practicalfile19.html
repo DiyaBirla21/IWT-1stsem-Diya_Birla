@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap Student Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Student Portal</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#menu" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="#help">Help Desk</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-3">
+
+    <div class="alert alert-primary">
+      Welcome, <b>Diya Birla</b> (Roll No. 2610990851)
+    </div>
+
+    <div class="row g-3" id="courses">
+
+      <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title text-primary">HTML5</h5>
+            <p class="card-text">Structure of web pages.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title text-success">CSS3</h5>
+            <p class="card-text">Style and layout.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Bootstrap</h5>
+            <p class="card-text">Responsive components.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h4 class="mt-4">Attendance</h4>
+
+    <table class="table table-striped table-bordered">
+      <tr class="table-dark">
+        <th>Course</th>
+        <th>Attendance</th>
+      </tr>
+      <tr>
+        <td>Web Technologies</td>
+        <td>92%</td>
+      </tr>
+      <tr>
+        <td>Programming</td>
+        <td>85%</td>
+      </tr>
+    </table>
+
+    <h4 id="help">Help Desk</h4>
+
+    <form class="row g-3">
+
+      <div class="col-md-6">
+        <label class="form-label" for="n">Name</label>
+        <input class="form-control" id="n" value="Diya Birla">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="t">Topic</label>
+        <select class="form-select" id="t">
+          <option>Attendance</option>
+          <option>Fees</option>
+        </select>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label" for="q">Query</label>
+        <textarea class="form-control" id="q" rows="2"></textarea>
+      </div>
+
+      <div class="col-12">
+        <button class="btn btn-primary" type="button">Send Query</button>
+      </div>
+
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
