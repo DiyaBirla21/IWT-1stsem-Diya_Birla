@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration with Validation</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; font-size: 14px; background: #e0f2f1; }
+    header { background: #00695c; color: white; text-align: center; padding: 16px; }
+    header h1 { margin: 4px 0; }
+    nav { background: #004d40; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 14px; font-weight: bold; text-decoration: none; }
+    h2 { color: #00695c; margin: 6px 0; }
+    .box { background: white; border: 1px solid #00695c; border-left: 6px solid #00695c;
+           margin: 12px 20px; padding: 8px 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #00695c; color: white; padding: 6px; }
+    td { border: 1px solid #00695c; padding: 6px; text-align: center; }
+    footer { background: #004d40; color: white; text-align: center; padding: 12px; }
+    form { display: grid; grid-template-columns: 150px 1fr; gap: 10px; }
+    input[type=text], input[type=email], input[type=tel], input[type=number], input[type=date],
+    input[type=password], select, textarea { padding: 6px; width: 90%; }
+    button { padding: 8px 20px; border: none; color: white; background: #00695c; }
+    button[type=reset] { background: #c62828; }
+    input:user-invalid { border: 2px solid red; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Registration Form (HTML5 Validation)</h1>
+    <p>The browser checks every rule before submission</p>
+  </header>
+
+  <section class="box">
+    <h2>Student Details</h2>
+    <form action="#" method="post">
+
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required minlength="3" maxlength="30" value="" title="3 to 30 characters">
+
+      <label for="roll">Roll No</label>
+      <input type="text" id="roll" name="roll" required pattern="[0-9]{10}" title="10 digit roll number">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="mobile">Mobile</label>
+      <input type="tel" id="mobile" name="mobile" required pattern="[6-9][0-9]{9}" title="10 digit mobile number">
+
+      <label for="age">Age</label>
+      <input type="number" id="age" name="age" required min="16" max="30">
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="dob" required max="2010-12-31">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required minlength="8" maxlength="16">
+
+      <label for="course">Course</label>
+      <select id="course" name="course" required>
+        <option value="">--Select--</option>
+        <option>B.E. CSE</option>
+        <option>B.E. ECE</option>
+        <option>B.E. ME</option>
+      </select>
+
+      <label for="address">Address</label>
+      <textarea id="address" name="address" rows="3" required maxlength="150"></textarea>
+
+      <span>Gender</span>
+      <div>
+        <input type="radio" name="gender" value="Female" required> Female
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Other"> Other
+      </div>
+
+      <span>Hobbies</span>
+      <div>
+        <input type="checkbox" name="hobby" value="Coding"> Coding
+        <input type="checkbox" name="hobby" value="Music"> Music
+        <input type="checkbox" name="hobby" value="Sports"> Sports
+      </div>
+
+      <span>Declaration</span>
+      <div>
+        <input type="checkbox" name="agree" required> My details are correct.
+      </div>
+
+      <span></span>
+      <div>
+        <button type="submit">Register</button>
+        <button type="reset">Clear</button>
+      </div>
+
+    </form>
+  </section>
+
+  <section class="box">
+    <h2>Validation Attributes Used</h2>
+    <table>
+      <tr><th>Attribute</th><th>Purpose</th></tr>
+      <tr><td>required</td><td>Field cannot be empty</td></tr>
+      <tr><td>minlength / maxlength</td><td>Limits number of characters</td></tr>
+      <tr><td>min / max</td><td>Limits number or date range</td></tr>
+      <tr><td>pattern</td><td>Matches a regular expression</td></tr>
+      <tr><td>type="email"</td><td>Checks e-mail format</td></tr>
+    </table>
+  </section>
+
+  
+</body>
+</html>
