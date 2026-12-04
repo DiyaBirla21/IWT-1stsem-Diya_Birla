@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Student Page</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; font-size: 14px; background: #f3e5f5; }
+    header { background: #4a148c; color: white; text-align: center; padding: 16px; }
+    header h1 { margin: 4px 0; }
+    nav { background: #6a1b9a; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 14px; font-weight: bold; text-decoration: none; }
+    h2 { color: #4a148c; margin: 6px 0; }
+    .box {
+      background: white;
+      border: 1px solid #4a148c;
+      border-left: 6px solid #4a148c;
+      margin: 12px 20px;
+      padding: 8px 16px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #4a148c; color: white; padding: 6px; }
+    td { border: 1px solid #4a148c; padding: 6px; text-align: center; }
+    footer { background: #6a1b9a; color: white; text-align: center; padding: 12px; }
+    .skip { display: block; background: #fff176; padding: 5px 10px; }
+    a:focus, input:focus, button:focus, textarea:focus {
+      outline: 3px solid #ff6f00;
+    }
+    input[type=text], input[type=email] {
+      width: 260px;
+      padding: 5px;
+      margin-bottom: 8px;
+    }
+    button {
+      background: #4a148c;
+      color: white;
+      padding: 8px 22px;
+      border: none;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header>
+    <h1>Accessible Student Page</h1>
+    <p>Designed to be usable by everyone</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="#profile">Profile</a>
+    <a href="#contact">Contact</a>
+    <a href="#features">Features</a>
+  </nav>
+
+  <main id="main">
+
+    <section class="box" id="profile" aria-labelledby="p-title">
+      <h2 id="p-title">Student Profile</h2>
+      <p>
+        Name: Diya Birla<br>
+        Roll No: 2610990851<br>
+        Course: B.E. (CSE), Semester 1
+      </p>
+    </section>
+
+    <section class="box" id="contact">
+      <h2>Contact Form</h2>
+
+      <form>
+        <label for="sname">Full Name (required)</label><br>
+        <input type="text" id="sname" name="sname"
+               autocomplete="name" required><br>
+
+        <label for="smail">Email (required)</label><br>
+        <input type="email" id="smail" name="smail"
+               autocomplete="email" required><br>
+
+        <fieldset>
+          <legend>Preferred contact method</legend>
+          <input type="radio" id="em" name="pc">
+          <label for="em">Email</label>
+
+          <input type="radio" id="ph" name="pc">
+          <label for="ph">Phone</label>
+        </fieldset>
+
+        <label for="note">Message</label><br>
+        <textarea id="note" name="note" rows="3" cols="50"></textarea><br>
+
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="box" id="features">
+      <h2>Accessibility Features Used</h2>
+
+      <table>
+        <caption>Features and their benefits</caption>
+
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col">Benefit</th>
+        </tr>
+
+        <tr>
+          <td>Labels and legend</td>
+          <td>Form controls are announced clearly</td>
+        </tr>
+
+        <tr>
+          <td>Skip link and focus outline</td>
+          <td>Easy keyboard navigation</td>
+        </tr>
+
+        <tr>
+          <td>High contrast</td>
+          <td>Text is easy to read</td>
+        </tr>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    Press Tab to move through the page
+  </footer>
+
+</body>
+</html>
