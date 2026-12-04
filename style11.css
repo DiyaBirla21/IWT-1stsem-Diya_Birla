@@ -1,0 +1,9 @@
+
+/* External stylesheet */
+body { margin: 0; font-family: Arial, sans-serif; font-size: 14px; background: #f3e5f5; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #6a1b9a; color: white; padding: 6px; }
+td { border: 1px solid #6a1b9a; padding: 6px; text-align: center; }
+.swatch { display: inline-block; width: 160px; padding: 14px 0; margin: 4px;
+          color: white; text-align: center; }
+footer { background: #4a148c; color: white; text-align: center; padding: 14px; }
